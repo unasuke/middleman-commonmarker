@@ -48,11 +48,14 @@ These flat options are mapped onto commonmarker's `parse` / `render` / `extensio
 
 ### Syntax highlighting
 
-By default, commonmarker highlights fenced code blocks with the `base16-ocean.dark` theme, writing the colors as inline `style` attributes.
+Fenced code blocks are not syntax highlighted by default (commonmarker 3.0 and later turn the highlighter off unless you ask for it).
 
-Use the `plugins` option to change this. Its value is passed as-is to commonmarker's `plugins:` argument; see [commonmarker's README](https://github.com/gjtorikian/commonmarker#plugins) for the available values.
+Use the `plugins` option to enable it. Its value is passed as-is to commonmarker's `plugins:` argument; see [commonmarker's README](https://github.com/gjtorikian/commonmarker#plugins) for the available values. The highlighter writes the colors as inline `style` attributes.
 
 ```ruby
+# Use the default theme (base16-ocean.dark), as commonmarker 2.x did without any option
+set :markdown, plugins: {syntax_highlighter: {}}
+
 # Use another built-in theme
 set :markdown, plugins: {syntax_highlighter: {theme: "InspiredGitHub"}}
 
@@ -61,7 +64,7 @@ set :markdown, plugins: {
   syntax_highlighter: {theme: "my-theme", path: File.expand_path("syntax_themes", __dir__)}
 }
 
-# Disable syntax highlighting
+# Disable syntax highlighting (the default)
 set :markdown, plugins: {syntax_highlighter: nil}
 ```
 
