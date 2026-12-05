@@ -37,6 +37,16 @@ class CommonmarkerTemplateTest < Minitest::Test
     assert_equal true, opts[:render][:hardbreaks]
   end
 
+  def test_escaped_char_spans_is_off_by_default
+    assert_equal "<p>a * b</p>\n", build({}, "a \\* b\n").render
+  end
+
+  def test_escaped_char_spans_maps_to_render
+    assert_equal true, options_for(escaped_char_spans: true)[:render][:escaped_char_spans]
+    assert_equal "<p>a <span data-escaped-char>*</span> b</p>\n",
+      build({escaped_char_spans: true}, "a \\* b\n").render
+  end
+
   def test_smartypants_maps_to_parse_smart
     assert_equal true, options_for(smartypants: true)[:parse][:smart]
   end
