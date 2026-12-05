@@ -14,7 +14,8 @@ module Middleman
 
       DEFAULT_PARSE_OPTIONS = {smart: false, default_info_string: nil}.freeze
       DEFAULT_RENDER_OPTIONS = {hardbreaks: false, github_pre_lang: false, width: 80,
-                                unsafe: false, escape: false, sourcepos: false}.freeze
+                                unsafe: false, escape: false, sourcepos: false,
+                                escaped_char_spans: false}.freeze
       DEFAULT_EXTENSION_OPTIONS = {strikethrough: false, tagfilter: false, table: false,
                                    autolink: false, tasklist: false, superscript: false,
                                    header_ids: nil, footnotes: false, description_lists: false,

@@ -37,6 +37,16 @@ class CommonmarkerTemplateTest < Minitest::Test
     assert_equal true, opts[:render][:hardbreaks]
   end
 
+  def test_escaped_char_spans_is_off_by_default
+    assert_equal "<p>a * b</p>\n", build({}, "a \\* b\n").render
+  end
+
+  def test_escaped_char_spans_maps_to_render
+    assert_equal true, options_for(escaped_char_spans: true)[:render][:escaped_char_spans]
+    assert_equal "<p>a <span data-escaped-char>*</span> b</p>\n",
+      build({escaped_char_spans: true}, "a \\* b\n").render
+  end
+
   def test_smartypants_maps_to_parse_smart
     assert_equal true, options_for(smartypants: true)[:parse][:smart]
   end
@@ -70,6 +80,7 @@ class CommonmarkerTemplateTest < Minitest::Test
     opts = template.send(:render_options_with_unsafe)
     expected = Commonmarker.parse(CODE_BLOCK, options: opts).to_html(options: opts)
     assert_equal expected, template.render
+    refute_includes template.render, "style="
   end
 
   def test_plugins_with_builtin_theme
@@ -82,8 +93,9 @@ class CommonmarkerTemplateTest < Minitest::Test
     assert_includes html, "background-color:#123456"
   end
 
-  def test_plugins_with_path_only_keeps_default_theme
-    assert_equal html_for({}), html_for(plugins: {syntax_highlighter: {path: THEMES_DIR}})
+  def test_plugins_with_path_only_uses_default_theme
+    html = html_for(plugins: {syntax_highlighter: {path: THEMES_DIR}})
+    assert_includes html, "background-color:#2b303b"
   end
 
   def test_plugins_with_empty_theme_outputs_classes
@@ -117,8 +129,8 @@ class CommonmarkerTemplateTest < Minitest::Test
     assert_raises(ArgumentError) { html_for(plugins: {syntax_highlighter: {theme: "no-such-theme"}}) }
   end
 
-  def test_plugins_with_empty_highlighter_raises
-    assert_raises(TypeError) { html_for(plugins: {syntax_highlighter: {}}) }
+  def test_plugins_with_empty_highlighter_uses_default_theme
+    assert_includes html_for(plugins: {syntax_highlighter: {}}), "background-color:#2b303b"
   end
 
   def test_plugins_with_nil_theme_raises
@@ -126,8 +138,8 @@ class CommonmarkerTemplateTest < Minitest::Test
   end
 
   def test_plugins_with_non_hash_value_raises
-    {"x" => NoMethodError, [1] => TypeError}.each do |plugins, error|
-      assert_raises(error, "plugins: #{plugins.inspect}") { html_for(plugins:) }
+    ["x", [1]].each do |plugins|
+      assert_raises(TypeError, "plugins: #{plugins.inspect}") { html_for(plugins:) }
     end
   end
 
