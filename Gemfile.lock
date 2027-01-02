@@ -48,16 +48,16 @@ GEM
       coffee-script-source
       execjs
     coffee-script-source (1.12.2)
-    commonmarker (3.0.0)
+    commonmarker (3.1.0)
       rb_sys (~> 0.9)
-    commonmarker (3.0.0-aarch64-linux)
-    commonmarker (3.0.0-aarch64-linux-musl)
-    commonmarker (3.0.0-arm-linux-gnu)
-    commonmarker (3.0.0-arm-linux-musl)
-    commonmarker (3.0.0-arm64-darwin)
-    commonmarker (3.0.0-x86_64-darwin)
-    commonmarker (3.0.0-x86_64-linux)
-    commonmarker (3.0.0-x86_64-linux-musl)
+    commonmarker (3.1.0-aarch64-linux)
+    commonmarker (3.1.0-aarch64-linux-musl)
+    commonmarker (3.1.0-arm-linux-gnu)
+    commonmarker (3.1.0-arm-linux-musl)
+    commonmarker (3.1.0-arm64-darwin)
+    commonmarker (3.1.0-x86_64-darwin)
+    commonmarker (3.1.0-x86_64-linux)
+    commonmarker (3.1.0-x86_64-linux-musl)
     concurrent-ruby (1.3.6)
     connection_pool (3.0.2)
     contracts (0.17.3)
@@ -324,15 +324,15 @@ CHECKSUMS
   capybara (3.40.0) sha256=42dba720578ea1ca65fd7a41d163dd368502c191804558f6e0f71b391054aeef
   coffee-script (2.4.1) sha256=82fe281e11b93c8117b98c5ea8063e71741870f1c4fbb27177d7d6333dd38765
   coffee-script-source (1.12.2) sha256=e12b16fd8927fbbf8b87cb2e9a85a6cf457c6881cc7ff8b1af15b31f70da07a4
-  commonmarker (3.0.0) sha256=604bf9304fb9a48fcf2c6d0c394b4a54a02999e58b6d4c776dc83466849e0da0
-  commonmarker (3.0.0-aarch64-linux) sha256=689524689267e0ca80b37b5e29e1b5a13eac0ad0f0dfb90ccf135834837030c3
-  commonmarker (3.0.0-aarch64-linux-musl) sha256=07ac38483073d550a9cef8731de7d8a7052712e573a934ee3df8338071871ef8
-  commonmarker (3.0.0-arm-linux-gnu) sha256=6615f23dfd6cf4514f214b0970497c798aa50e6b0b68db972895e0f41f1ab0c0
-  commonmarker (3.0.0-arm-linux-musl) sha256=41830b4eda28fe3b3edf3f29ae0359fa81ee1f95cfc312df11b612421ad55f37
-  commonmarker (3.0.0-arm64-darwin) sha256=a0dc50cc0572bc9efc40ca37b162711b507b7166454ab7b01a9e1bf935dae15b
-  commonmarker (3.0.0-x86_64-darwin) sha256=c919fe63a7e66c1a672f7905916addcffe2648515c8ffe3ac072a8a68dcfb2e9
-  commonmarker (3.0.0-x86_64-linux) sha256=d28738e355c807a11d93f05498e82f4876bf009dd165cc08d84f708f4c6af0f0
-  commonmarker (3.0.0-x86_64-linux-musl) sha256=a95538ebc19c0055160bb6fc9ee89149dbd2d7ed17b9da7813735daad59efc15
+  commonmarker (3.1.0) sha256=6e76a6fc3b7a35a1a86dba906cea41eacd9a3b9e556072e4bf72eb1e369f1a96
+  commonmarker (3.1.0-aarch64-linux) sha256=12baef985ed0a6f0c2c8e2e0bd407c505b689f060c57920d5fcdbd67098a5169
+  commonmarker (3.1.0-aarch64-linux-musl) sha256=1caf281a9ade2d70938abb67d8e533b254cd11edd0dddd0e9f8fb7a6291adf0a
+  commonmarker (3.1.0-arm-linux-gnu) sha256=d3e3a61807d791798e500ad223f09163ae383a24fd19256220c88cfe07ab2665
+  commonmarker (3.1.0-arm-linux-musl) sha256=0ca240e39b96e88021e64b846179c48a542e8222b893786ea786aa125581a83c
+  commonmarker (3.1.0-arm64-darwin) sha256=7205f179dc50217fe95c9d5f4968b55931987a00143d87b16ef9ef2e24ee79c6
+  commonmarker (3.1.0-x86_64-darwin) sha256=d1de2ffe63d69eff5f4805d554c6ab290cc2c6f3d5fb552546fcdc0b777155a6
+  commonmarker (3.1.0-x86_64-linux) sha256=98fc054a6276fa70988e292cc371cebf06fb2e8ccf860ca208e7889d04ed5774
+  commonmarker (3.1.0-x86_64-linux-musl) sha256=a8d1244c88a8067cba197bf663c8196cb1e20b1a47e63ccbdff79a3b0faeef5b
   concurrent-ruby (1.3.6) sha256=6b56837e1e7e5292f9864f34b69c5a2cbc75c0cf5338f1ce9903d10fa762d5ab
   connection_pool (3.0.2) sha256=33fff5ba71a12d2aa26cb72b1db8bba2a1a01823559fb01d29eb74c286e62e0a
   contracts (0.17.3) sha256=e72e626413ea47099becb7b5683beb1c2ea902c69f5bad55c9258fe2b48314d7
